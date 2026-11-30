@@ -43,6 +43,7 @@
     "@chatluna/ui-server": "workspace:*",
     "@cordisjs/plugin-database": "4.2.0",
     "@cordisjs/plugin-database-sqlite": "5.2.0",
+    "@cordisjs/unyaml": "^3.0.0",
     "@satorijs/core": "~4.6.1",
     "@types/node": "24.13.3",
     "@types/react": "^19.2.0",
