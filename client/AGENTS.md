@@ -9,4 +9,4 @@
 - 根容器显式指定字号与行高。表格横向溢出沿用宿主 Table；不覆盖宿主滚动条、指针、模态或原生控件行为。字段说明集中保留在表格下方，不删减。
 - `@chatluna/ui-client` 是客户端构建发现标记，即使没有直接导入也保留为开发依赖；构建产物位于副本 `dist`。新增 Tailwind 类后须完整重启宿主再验证。
 - `tsconfig.check.json` 与 `tsconfig.client.json` 关闭 `noPropertyAccessFromIndexSignature`：`@chatluna/ui-schema-form/client` 以源码导出，按宿主 `tsconfig.client.json`（未开启该项）编写，继承服务端严格规则会把宿主源码判为错误。服务端 `src` 仍由 `tsconfig.json` 构建时按严格规则检查。
-- 宿主 `@chatluna/ui-client/client` 与 `@chatluna/ui-schema-form/client` 以源码导出并导入 `locales/*.yml`。`*.yml` 模块声明放在 `../src/yml.d.ts`，主构建、`tsconfig.check.json` 与 `tsconfig.client.json` 共用这一份；`../vitest.config.ts` 用 `@cordisjs/unyaml/vite` 真实解析，不改成空模块，因为表格测试断言宿主文案（如“添加一项”“恢复默认”）。
+- 宿主 `@chatluna/ui-client/client` 与 `@chatluna/ui-schema-form/client` 以源码导出并导入 `locales/*.yml`。`*.yml` 模块声明由宿主 `assets.d.ts` 提供（v2-mirror#599），插件不自带；`../vitest.config.ts` 用 `@cordisjs/unyaml/vite` 真实解析，不改成空模块，因为表格测试断言宿主文案（如“添加一项”“恢复默认”）。
