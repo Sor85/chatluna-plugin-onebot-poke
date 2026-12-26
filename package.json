@@ -1,6 +1,6 @@
 {
   "name": "chatluna-plugin-onebot-poke",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "响应 NapCat、SnowLuma、LLBOT 的 OneBot 戳一戳事件，按权重回复预设消息或执行指令，支持响应间隔和作用域设置",
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,7 @@
     "./package.json": "./package.json",
     "./client": { "types": "./client/index.ts", "default": "./client/index.ts" }
   },
-  "files": ["lib", "dist", "client", "README.md", "LICENSE"],
+  "files": ["lib", "dist", "client", "README.md", "CHANGELOG.md", "LICENSE"],
   "engines": { "node": ">=24.0.0" },
   "scripts": {
     "build": "cd ../.. && yarn exec tsc --build external/onebot-poke/tsconfig.json && yarn yakumo rolldown onebot-poke && yarn workspace chatluna-plugin-onebot-poke exec node scripts/build-client.mjs",
