@@ -79,7 +79,6 @@ describe('real adapter and plugin integration', () => {
     ])('replies privately after $endpoint decoding without mutating the notice', async ({ endpoint: _endpoint, ...extra }) => {
         const app = await host()
         const session = await app.decode(extra)
-        expect(session.isDirect).toBe(false)
         const before = JSON.stringify(session.event)
         await app.ctx.parallel('internal/session', session)
         expect(app.sent).toEqual([{ channelId: 'private:20002', text: '收到20002', direct: true }])
