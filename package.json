@@ -57,6 +57,7 @@
     "react-dom": "^19.2.8",
     "vitest": "^3.2.4"
   },
+  "chatluna": { "platforms": ["onebot"] },
   "cordis": {
     "description": {
       "zh": "OneBot 戳一戳加权消息与指令响应，支持群聊、私聊和响应间隔",
