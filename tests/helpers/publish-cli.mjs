@@ -25,7 +25,7 @@ function file(path, content) {
     writeFileSync(path, content)
 }
 if (command === 'ps') {
-    fail('隔离发布不应检查或停止宿主进程')
+    fail('发布不应检查或停止宿主进程')
 } else if (command === 'git') {
     if (args[0] === 'rev-parse') {
         if (options.unborn) fail('no HEAD')
@@ -52,7 +52,7 @@ if (command === 'ps') {
     if (args[0] === 'check') {
         if (options.buildFailure) fail('simulated build failure')
         for (const entry of ['lib', 'dist', 'tsconfig.tsbuildinfo']) {
-            if (existsSync(join(target, entry))) fail(`隔离构建目录不应有旧产物 ${entry}`)
+            if (existsSync(join(target, entry))) fail(`构建前未清理旧产物 ${entry}`)
         }
         file(join(target, 'lib/index.js'), 'export const name = "test"\n')
         file(join(target, 'lib/index.d.ts'), 'export declare const name: string\n')
@@ -63,15 +63,8 @@ if (command === 'ps') {
         file(join(target, 'README.md'), '# 测试插件\n')
         file(join(target, 'LICENSE'), 'MIT\n')
         file(join(root, 'built'), 'yes')
-        file(join(target, '../../node_modules/.vite/cache'), 'isolated cache')
     } else if (args[0] !== 'sync') fail(`未预期的开发命令：${args}`)
 } else if (command === 'yarn') {
-    if (args[0] === 'workspaces') {
-        console.log(JSON.stringify({ name: '@chatluna/root', location: '.' }))
-        if (options.unsafeWorkspace) console.log(JSON.stringify({ name: 'outside', location: '../escape' }))
-        console.log(JSON.stringify({ name: 'chatluna-plugin-onebot-poke', location: 'external/onebot-poke' }))
-        process.exit(0)
-    }
     if (args[0] !== 'pack') fail(`未预期的 Yarn 命令：${args}`)
     if (options.packFailure) fail('simulated pack failure')
     const stage = join(root, 'pack-stage')
