@@ -1,8 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from 'cordis'
+import Fs from '@cordisjs/fs'
+import NodeFs from '@cordisjs/fs-node'
+import { installNamespace } from 'chatluna/namespace'
 import { h, type Session } from '@satorijs/core'
-import Database from '@cordisjs/plugin-database'
-import Sqlite from '@cordisjs/plugin-database-sqlite'
+import Database from '@cordisjs/database'
+import Sqlite from '@cordisjs/database-sqlite'
 import Permission from '@chatluna/permission'
 import Koishi, { Channel, User, type Context as KoishiContext } from 'koishi'
 import { OneBot, OneBotBot } from 'koishi-plugin-adapter-onebot'
@@ -21,8 +24,10 @@ const payload = {
 }
 
 async function host(config: Partial<Config> = {}, filter?: (session: Session) => boolean) {
-    const ctx = new Context()
+    const ctx = installNamespace(new Context())
     roots.push(ctx)
+    await ctx.plugin(Fs)
+    await ctx.plugin(NodeFs)
     await ctx.plugin(Database)
     await ctx.plugin(Sqlite, { path: ':memory:' })
     await ctx.plugin(Permission, {})
@@ -42,11 +47,12 @@ async function host(config: Partial<Config> = {}, filter?: (session: Session) =>
         return [String(sent.length)]
     })
     const scope = filter ? ctx.intersect(filter) : ctx
-    const fork = await scope.plugin(plugin, Config({
+    const fork = scope.plugin(plugin, Config({
         cooldownSeconds: 0,
         actions: [{ type: 'message', weight: 1, content: '收到{userId}' }],
         ...config
     }))
+    await fork
     // Allow the adapter's deferred login-added event to finish before teardown.
     await new Promise((resolve) => setTimeout(resolve, 0))
 

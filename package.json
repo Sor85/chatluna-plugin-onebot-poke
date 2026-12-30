@@ -30,8 +30,9 @@
   },
   "peerDependencies": {
     "@chatluna/schema": ">=2.0.0-alpha.0",
+    "@chatluna/utils": ">=2.0.0-alpha.3",
     "@satorijs/core": "~4.6.1",
-    "cordis": "^4.0.0-rc.12",
+    "cordis": "4.0.0-rc.16",
     "koishi": "^4.18.11"
   },
   "devDependencies": {
@@ -41,14 +42,18 @@
     "@chatluna/ui-kit": "workspace:*",
     "@chatluna/ui-schema-form": "workspace:*",
     "@chatluna/ui-server": "workspace:*",
-    "@cordisjs/plugin-database": "4.2.0",
-    "@cordisjs/plugin-database-sqlite": "5.2.0",
+    "@chatluna/utils": "workspace:*",
+    "@cordisjs/database": "4.2.0",
+    "@cordisjs/database-sqlite": "6.0.0",
     "@cordisjs/unyaml": "^3.0.0",
+    "@cordisjs/fs": "2.0.0-rc.3",
+    "@cordisjs/fs-node": "1.0.0-rc.1",
     "@satorijs/core": "~4.6.1",
     "@types/node": "24.13.3",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "cordis": "4.0.0-rc.12",
+    "chatluna": "workspace:*",
+    "cordis": "4.0.0-rc.16",
     "koishi": "npm:@koishijs/core@4.18.11",
     "koishi-plugin-adapter-onebot": "6.9.5",
     "jsdom": "^31.0.0",
@@ -63,6 +68,6 @@
       "zh": "OneBot 戳一戳加权消息与指令响应，支持群聊、私聊和响应间隔",
       "en": "Weighted message and command responses to OneBot pokes with scoped cooldowns"
     },
-    "service": { "required": ["koishi", "database", "permissions"], "optional": ["chatluna_webui"] }
+    "service": { "required": ["koishi", "database", "permissions"], "optional": ["chatluna:webui"] }
   }
 }

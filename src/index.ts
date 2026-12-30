@@ -10,8 +10,8 @@ export const inject = ['koishi', 'database', 'permissions']
 
 export function apply(ctx: Context, config: Config) {
     registerPokeResponses(ctx, config)
-    ctx.inject(['chatluna_webui'], (ctx) => {
-        ctx.chatluna_webui.addEntry({
+    ctx.inject(['chatluna:webui'], (ctx) => {
+        ctx.chatluna.webui.addEntry({
             baseUrl: import.meta.url,
             source: '../client/index.ts',
             bundle: '../dist/client.js'

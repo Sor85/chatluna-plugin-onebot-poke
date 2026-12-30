@@ -1,3 +1,4 @@
+import { loggerOf } from '@chatluna/utils'
 import { Context } from 'cordis'
 import { h, type Session } from '@satorijs/core'
 import { Channel, User } from 'koishi'
@@ -67,14 +68,14 @@ export function registerPokeResponses(ctx: Context, config: Config) {
             session.content = content
             if (action.type === 'message') {
                 const ids = await session.send(h.text(content))
-                if (ids.length === 0) ctx.logger.warn('Poke reply returned no message IDs')
+                if (ids.length === 0) loggerOf(ctx).warn('Poke reply returned no message IDs')
             } else {
                 // execute() keeps command/option permission checks and scope filters.
                 // No dispatch: a preset command must not also enter the AI pipeline.
                 await session.execute(content.trim())
             }
         } catch (error) {
-            ctx.logger.warn('Poke response failed: %s', error)
+            loggerOf(ctx).warn('Poke response failed: %s', error)
         } finally {
             try {
                 // Message middleware normally flushes these observed records. Notices
@@ -85,7 +86,7 @@ export function registerPokeResponses(ctx: Context, config: Config) {
                     session.guild !== session.channel ? session.guild?.$update() : undefined
                 ])
             } catch (error) {
-                ctx.logger.warn('Poke session persistence failed: %s', error)
+                loggerOf(ctx).warn('Poke session persistence failed: %s', error)
             }
             gate.release(key)
         }

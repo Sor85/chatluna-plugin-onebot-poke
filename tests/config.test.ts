@@ -49,7 +49,7 @@ describe('plugin configuration', () => {
     it('declares required runtime services and the MIT license', () => {
         const manifest = JSON.parse(readFileSync('package.json', 'utf8'))
         expect(manifest.cordis.service.required).toEqual(inject)
-        expect(manifest.cordis.service.optional).toEqual(['chatluna_webui'])
+        expect(manifest.cordis.service.optional).toEqual(['chatluna:webui'])
         expect(manifest.files).toEqual(expect.arrayContaining(['client', 'dist']))
         expect(manifest.devDependencies['@chatluna/ui-client']).toBe('workspace:*')
         expect(manifest.license).toBe('MIT')
