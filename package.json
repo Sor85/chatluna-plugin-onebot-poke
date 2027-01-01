@@ -6,10 +6,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sor85/chatluna-plugin-onebot-poke.git"
+    "url": "git+https://github.com/sor85-chatluna-plugins/chatluna-plugin-onebot-poke.git"
   },
-  "homepage": "https://github.com/Sor85/chatluna-plugin-onebot-poke#readme",
-  "bugs": { "url": "https://github.com/Sor85/chatluna-plugin-onebot-poke/issues" },
+  "homepage": "https://github.com/sor85-chatluna-plugins/chatluna-plugin-onebot-poke#readme",
+  "bugs": { "url": "https://github.com/sor85-chatluna-plugins/chatluna-plugin-onebot-poke/issues" },
   "keywords": ["chatluna-plugin", "onebot", "poke", "napcat", "snowluma", "llbot"],
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
