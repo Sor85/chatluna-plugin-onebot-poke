@@ -13,6 +13,7 @@ ChatLuna v2 / Cordis 4 的独立扩展插件。接收 OneBot v11 戳一戳事件
 - 结束前至少运行插件测试、类型检查和构建；不把协议夹具测试描述为三端真实 QQ 联调。发布直接在 v2 副本构建：同步后清空副本的 `lib`、`dist` 和 `tsconfig.tsbuildinfo`，再构建、测试及打包。
 - README 面向插件使用者，不标注 ChatLuna 的开发分支版本，不包含本地开发与加载步骤；开发命令和环境约定放在本文件。
 - 不提交、发布、创建分支或更改宿主运行配置，除非用户明确授权。
+- 发布到 npm 由 GitHub Actions 完成：推送 `v<版本>` 标签触发 `.github/workflows/publish.yml`，流程在 `sor85-chatluna-plugins/plugin-ci`。发版在 `CHANGELOG.md` 写「## 未发布」段落并提交推送后，运行 `node ../plugin-ci/scripts/release.mjs .`。`scripts/publish.mjs` 只用于 `--dry-run` 演练或 Actions 不可用时的应急发布：它发布后也会推送标签，会再触发一次 Actions 并因版本已存在而失败。
 
 ## 数据与安全
 
